@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Archivos de Docker
+docker-volume/
+postgres_data/
+
+# Builds
+dist/
+build/

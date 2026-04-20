@@ -1,0 +1,66 @@
+# =============================================================================
+# Docker Compose - Microservicio de Investigadores UDV
+# Orquesta PostgreSQL + MS Investigadores en una red común.
+# =============================================================================
+
+services:
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Base de datos PostgreSQL
+  # ─────────────────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: udv_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       udv_investigadores
+      POSTGRES_USER:     udv_admin
+      POSTGRES_PASSWORD: udv_secure_2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U udv_admin -d udv_investigadores"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - udv_network
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Microservicio de Investigadores (puerto 3001)
+  # ─────────────────────────────────────────────────────────────────────────
+  ms-investigadores:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: udv_ms_investigadores
+    restart: unless-stopped
+    environment:
+      NODE_ENV:    production
+      PORT:        3001
+      DB_HOST:     postgres
+      DB_PORT:     5432
+      DB_NAME:     udv_investigadores
+      DB_USER:     udv_admin
+      DB_PASSWORD: udv_secure_2026
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - udv_network
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Volúmenes y red
+# ─────────────────────────────────────────────────────────────────────────────
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  udv_network:
+    driver: bridge

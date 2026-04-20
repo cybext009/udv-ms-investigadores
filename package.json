@@ -1,0 +1,23 @@
+{
+  "name": "ms-investigadores",
+  "version": "1.0.0",
+  "description": "Microservicio de Investigadores - Sistema UDV Guatemala",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.11.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express-validator": "^7.0.1",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "author": "Universidad da Vinci de Guatemala",
+  "license": "MIT"
+}

@@ -1,0 +1,294 @@
+{
+  "info": {
+    "name": "UDV - MS Investigadores",
+    "description": "Colección de pruebas para el Microservicio de Investigadores.\n\nUniversidad da Vinci de Guatemala.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3001" }
+  ],
+  "item": [
+    {
+      "name": "00 - Servicio",
+      "item": [
+        {
+          "name": "Healthcheck",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] }
+          }
+        },
+        {
+          "name": "Info del servicio",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/", "host": ["{{base_url}}"], "path": [""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 - Catalogos (consulta)",
+      "item": [
+        {
+          "name": "Listar facultades",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/v1/catalogos/facultades", "host": ["{{base_url}}"], "path": ["api", "v1", "catalogos", "facultades"] }
+          }
+        },
+        {
+          "name": "Listar areas cientificas",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/v1/catalogos/areas-cientificas", "host": ["{{base_url}}"], "path": ["api", "v1", "catalogos", "areas-cientificas"] }
+          }
+        },
+        {
+          "name": "Listar departamentos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/v1/catalogos/departamentos", "host": ["{{base_url}}"], "path": ["api", "v1", "catalogos", "departamentos"] }
+          }
+        },
+        {
+          "name": "Listar municipios",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/v1/catalogos/municipios", "host": ["{{base_url}}"], "path": ["api", "v1", "catalogos", "municipios"] }
+          }
+        },
+        {
+          "name": "Listar municipios por departamento",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/catalogos/municipios?departamento=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "catalogos", "municipios"],
+              "query": [{ "key": "departamento", "value": "1" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Investigadores - ALTA",
+      "item": [
+        {
+          "name": "Alta - Docente completo con titulos",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\":             \"Gustavo Adolfo\",\n  \"apellidos\":           \"Ramirez Lopez\",\n  \"telefono\":            \"22345600\",\n  \"celular\":             \"55123456\",\n  \"correo_electronico\":  \"gustavo.ramirez@udv.edu.gt\",\n  \"direccion_domicilio\": \"Zona 10, Ciudad de Guatemala\",\n  \"id_municipio\":        1,\n  \"fecha_nacimiento\":    \"1985-03-15\",\n  \"numero_cui\":          \"1234567890101\",\n  \"numero_pasaporte\":    \"A12345678\",\n  \"tipo_rol\":            \"docente\",\n  \"id_area_cientifica\":  3,\n  \"titulos\": [\n    {\n      \"nivel\":          \"licenciatura\",\n      \"nombre_titulo\":  \"Ingeniero en Ciencias y Sistemas\",\n      \"institucion\":    \"Universidad da Vinci de Guatemala\",\n      \"anio_obtencion\": 2008\n    },\n    {\n      \"nivel\":          \"maestria\",\n      \"nombre_titulo\":  \"Maestria en Ciberseguridad\",\n      \"institucion\":    \"Universidad da Vinci de Guatemala\",\n      \"anio_obtencion\": 2015\n    }\n  ],\n  \"facultades\": [1]\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/investigadores", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores"] }
+          }
+        },
+        {
+          "name": "Alta - Estudiante (minimo obligatorio)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\":            \"Maria Fernanda\",\n  \"apellidos\":          \"Garcia Pineda\",\n  \"celular\":            \"55987654\",\n  \"correo_electronico\": \"maria.garcia@udv.edu.gt\",\n  \"id_municipio\":       2,\n  \"fecha_nacimiento\":   \"2002-07-22\",\n  \"numero_cui\":         \"2345678901010\",\n  \"tipo_rol\":           \"estudiante\",\n  \"id_area_cientifica\": 1,\n  \"facultades\":         [1]\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/investigadores", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores"] }
+          }
+        },
+        {
+          "name": "Alta - Investigador con PhD y multiples titulos",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\":            \"Carlos Eduardo\",\n  \"apellidos\":          \"Mendoza Castillo\",\n  \"celular\":            \"55112233\",\n  \"correo_electronico\": \"carlos.mendoza@udv.edu.gt\",\n  \"id_municipio\":       1,\n  \"fecha_nacimiento\":   \"1975-11-08\",\n  \"numero_cui\":         \"3456789012010\",\n  \"tipo_rol\":           \"investigador\",\n  \"id_area_cientifica\": 4,\n  \"titulos\": [\n    { \"nivel\": \"licenciatura\", \"nombre_titulo\": \"Ingeniero en Sistemas\",  \"anio_obtencion\": 1998 },\n    { \"nivel\": \"maestria\",     \"nombre_titulo\": \"MSc en Matematicas\",       \"anio_obtencion\": 2005 },\n    { \"nivel\": \"maestria\",     \"nombre_titulo\": \"MSc en Data Science\",      \"anio_obtencion\": 2010 },\n    { \"nivel\": \"doctorado\",    \"nombre_titulo\": \"PhD en Inteligencia Artificial\", \"anio_obtencion\": 2018 }\n  ],\n  \"facultades\": [1, 2]\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/investigadores", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores"] }
+          }
+        },
+        {
+          "name": "Alta - Error: CUI duplicado (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\":            \"Test\",\n  \"apellidos\":          \"Duplicado\",\n  \"correo_electronico\": \"test.dup@udv.edu.gt\",\n  \"fecha_nacimiento\":   \"1990-01-01\",\n  \"numero_cui\":         \"1234567890101\",\n  \"tipo_rol\":           \"docente\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/investigadores", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores"] }
+          }
+        },
+        {
+          "name": "Alta - Error: CUI invalido y rol invalido (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\":            \"Test\",\n  \"apellidos\":          \"Invalido\",\n  \"correo_electronico\": \"test.invalid@udv.edu.gt\",\n  \"fecha_nacimiento\":   \"1990-01-01\",\n  \"numero_cui\":         \"123\",\n  \"tipo_rol\":           \"otro\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/investigadores", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores"] }
+          }
+        },
+        {
+          "name": "Alta - Error: datos faltantes (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\": \"Sin apellidos\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/investigadores", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Investigadores - CONSULTA",
+      "item": [
+        {
+          "name": "Listar todos los investigadores",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/v1/investigadores", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores"] }
+          }
+        },
+        {
+          "name": "Listar por tipo de rol: docente",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/investigadores?tipo_rol=docente",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "investigadores"],
+              "query": [{ "key": "tipo_rol", "value": "docente" }]
+            }
+          }
+        },
+        {
+          "name": "Listar por tipo de rol: estudiante",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/investigadores?tipo_rol=estudiante",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "investigadores"],
+              "query": [{ "key": "tipo_rol", "value": "estudiante" }]
+            }
+          }
+        },
+        {
+          "name": "Listar por area cientifica",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/investigadores?area=Ciberseguridad",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "investigadores"],
+              "query": [{ "key": "area", "value": "Ciberseguridad" }]
+            }
+          }
+        },
+        {
+          "name": "Obtener investigador por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/v1/investigadores/1", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores", "1"] }
+          }
+        },
+        {
+          "name": "Error: investigador inexistente (404)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/v1/investigadores/9999", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores", "9999"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Investigadores - CAMBIOS",
+      "item": [
+        {
+          "name": "Cambio - actualizar datos de contacto",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"direccion_domicilio\": \"Zona 14, Ciudad de Guatemala\",\n  \"telefono\":            \"22998877\",\n  \"celular\":             \"55443322\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/investigadores/1", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores", "1"] }
+          }
+        },
+        {
+          "name": "Cambio - cambiar tipo de rol (estudiante a investigador)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo_rol\": \"investigador\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/investigadores/2", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores", "2"] }
+          }
+        },
+        {
+          "name": "Cambio - cambiar area cientifica",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_area_cientifica\": 2\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/investigadores/1", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores", "1"] }
+          }
+        },
+        {
+          "name": "Cambio - Error: investigador inexistente (404)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telefono\": \"22000000\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/v1/investigadores/9999", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores", "9999"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Investigadores - BAJA",
+      "item": [
+        {
+          "name": "Baja logica de investigador",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base_url}}/api/v1/investigadores/3", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores", "3"] }
+          }
+        },
+        {
+          "name": "Baja - Error: investigador inexistente (404)",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{base_url}}/api/v1/investigadores/9999", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores", "9999"] }
+          }
+        },
+        {
+          "name": "Verificar baja (ya no aparece en listado)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/api/v1/investigadores", "host": ["{{base_url}}"], "path": ["api", "v1", "investigadores"] }
+          }
+        }
+      ]
+    }
+  ]
+}
